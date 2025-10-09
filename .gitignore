@@ -1,0 +1,116 @@
+# Python
+__pycache__/
+*.py[cod]
+*.pyo
+*.pyd
+*.pyc
+*.pdb
+*.egg-info/
+*.egg
+build/
+dist/
+*.so
+
+# Virtual environments
+venv/
+env/
+ENV/
+.venv/
+.env/
+venv*/
+
+# Environment variables and secrets
+.env
+.env.local
+.env.production
+.env.staging
+*.env
+
+# Fine-tuned models (large files)
+finetuned_gpt2/
+*.bin
+*.safetensors
+pytorch_model.bin
+model.safetensors
+*.h5
+
+# Training logs and checkpoints
+logs/
+runs/
+training_report.json
+checkpoint-*/
+*.log
+
+# Hugging Face cache
+.cache/
+transformers_cache/
+
+# MongoDB data files (if running locally)
+*.db
+*.sqlite
+*.sqlite3
+data/*.json
+data/*.bson
+
+# Streamlit
+.streamlit/
+
+# Training data backups
+*_backup.txt
+training_backups/
+backup_*/
+
+# Test results and reports
+backtest_results.txt
+test_results.txt
+*.report
+
+# Large training datasets (keep smaller ones)
+*_massive_training_data.txt
+large_training_data/
+training_data_large/
+
+# Jupyter Notebooks checkpoints
+.ipynb_checkpoints/
+
+# VS Code
+.vscode/
+*.code-workspace
+
+# PyCharm
+.idea/
+
+# OS generated files
+.DS_Store
+.DS_Store?
+._*
+.Spotlight-V100
+.Trashes
+ehthumbs.db
+Thumbs.db
+
+# Windows
+desktop.ini
+
+# Temporary files
+*.tmp
+*.temp
+*.bak
+*.swp
+*.swo
+*~
+
+# Coverage reports
+htmlcov/
+.coverage
+.coverage.*
+coverage.xml
+*.cover
+
+# Pytest
+.pytest_cache/
+
+# mypy
+.mypy_cache/
+.dmypy.json
+dmypy.json
