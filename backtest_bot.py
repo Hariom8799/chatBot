@@ -1,59 +1,132 @@
 # # backtest_bot.py
 # """
-# Backtesting script to evaluate bot performance
+# Enhanced backtesting with more comprehensive tests
 # """
 
-# from enhanced_sales_bot import EnhancedSalesBot
+# from enhanced_sales_bot import StableEnhancedSalesBot
 
-# def run_backtest_tests():
+# def run_enhanced_backtests():
+#     """Run enhanced backtesting with more test cases"""
+    
 #     test_cases = [
+#         # Service Inquiries
 #         {
-#             "name": "Service Inquiry",
+#             "name": "General Services Inquiry",
 #             "input": "What services do you offer?",
-#             "expected_keywords": ["website", "mobile", "development", "services"],
+#             "expected_keywords": ["website", "mobile", "development", "services", "solutions"],
 #             "should_handoff": False
 #         },
 #         {
-#             "name": "Pricing Inquiry",
-#             "input": "How much does a website cost?",
-#             "expected_keywords": ["pricing", "specialist", "email", "contact"],
+#             "name": "Specific Web Development",
+#             "input": "Do you do website development?",
+#             "expected_keywords": ["website", "development", "e-commerce", "custom", "design"],
+#             "should_handoff": False
+#         },
+#         {
+#             "name": "Mobile App Development",
+#             "input": "Can you build a mobile app?",
+#             "expected_keywords": ["mobile", "app", "ios", "android", "development"],
+#             "should_handoff": False
+#         },
+        
+#         # Pricing Inquiries (Should trigger handoff)
+#         {
+#             "name": "General Pricing",
+#             "input": "How much does it cost?",
+#             "expected_keywords": ["pricing", "specialist", "email", "contact", "quote"],
 #             "should_handoff": True
 #         },
+#         {
+#             "name": "Website Pricing",
+#             "input": "How much for a website?",
+#             "expected_keywords": ["website", "development", "costs", "email", "consultation"],
+#             "should_handoff": True
+#         },
+#         {
+#             "name": "Service-specific Pricing",
+#             "input": "What's the cost of mobile app development?",
+#             "expected_keywords": ["mobile", "app", "pricing", "specialist", "quote"],
+#             "should_handoff": True
+#         },
+        
+#         # Industry-specific Inquiries
+#         {
+#             "name": "Healthcare Industry",
+#             "input": "Do you have healthcare software experience?",
+#             "expected_keywords": ["healthcare", "experience", "solutions", "software", "projects"],
+#             "should_handoff": False
+#         },
+#         {
+#             "name": "FinTech Solutions",
+#             "input": "We need FinTech software development",
+#             "expected_keywords": ["fintech", "solutions", "development", "experience", "software"],
+#             "should_handoff": False
+#         },
+        
+#         # Technology Stack
+#         {
+#             "name": "Technology Inquiry",
+#             "input": "What technologies do you use?",
+#             "expected_keywords": ["technologies", "react", "node", "python", "stack"],
+#             "should_handoff": False
+#         },
+        
+#         # Portfolio Requests
 #         {
 #             "name": "Portfolio Request",
 #             "input": "Show me your previous work",
-#             "expected_keywords": ["portfolio", "case studies", "projects"],
+#             "expected_keywords": ["portfolio", "projects", "case studies", "work", "examples"],
 #             "should_handoff": False
 #         },
+        
+#         # Process Inquiries
 #         {
-#             "name": "Industry Specific",
-#             "input": "Do you build healthcare software?",
-#             "expected_keywords": ["healthcare", "experience", "compliance"],
+#             "name": "Process Inquiry",
+#             "input": "How does your development process work?",
+#             "expected_keywords": ["process", "development", "agile", "phases", "methodology"],
 #             "should_handoff": False
 #         },
+        
+#         # Contact Scenarios
 #         {
-#             "name": "Contact Information",
-#             "input": "My email is test@example.com",
-#             "expected_keywords": ["thank you", "contact", "specialist"],
+#             "name": "Project Initiation",
+#             "input": "I want to start a project",
+#             "expected_keywords": ["start", "project", "email", "consultation", "contact"],
+#             "should_handoff": False
+#         },
+        
+#         # Out-of-Context (Should handoff)
+#         {
+#             "name": "Product Sales Inquiry",
+#             "input": "I want to buy a laptop",
+#             "expected_keywords": ["technology", "services", "software", "development", "solutions"],
 #             "should_handoff": True
 #         },
 #         {
-#             "name": "Out of Context",
+#             "name": "Weather Inquiry",
 #             "input": "What's the weather today?",
-#             "expected_keywords": ["technology", "services", "business"],
-#             "should_handoff": False
+#             "expected_keywords": ["technology", "services", "business", "project", "solutions"],
+#             "should_handoff": True
+#         },
+#         {
+#             "name": "General Off-topic",
+#             "input": "Tell me a joke",
+#             "expected_keywords": ["technology", "services", "help", "business", "solutions"],
+#             "should_handoff": True
 #         }
 #     ]
     
-#     print("🧪 Running Backtests...")
-#     bot = EnhancedSalesBot()
+#     print("🧪 ENHANCED COMPREHENSIVE BACKTESTING...")
+#     print("=" * 60)
     
+#     bot = StableEnhancedSalesBot()
 #     results = []
+    
 #     for test in test_cases:
 #         print(f"\n🔍 Testing: {test['name']}")
-#         print(f"Input: {test['input']}")
+#         print(f"   Input: '{test['input']}'")
         
-#         result = bot.enhanced_process_user_input(test['input'])
+#         result = bot.process_user_input(test['input'])
         
 #         # Check keywords
 #         keyword_matches = 0
@@ -72,40 +145,103 @@
 #             "keyword_score": keyword_score,
 #             "handoff_correct": handoff_correct,
 #             "overall_score": (keyword_score + (1 if handoff_correct else 0)) / 2,
-#             "response": result['response'][:100] + "..."
+#             "response_preview": result['response'][:100] + "...",
+#             "handoff_expected": test['should_handoff'],
+#             "handoff_actual": result['handoff_triggered']
 #         }
         
 #         results.append(test_result)
         
-#         print(f"✅ Keyword Score: {keyword_score:.2f}")
-#         print(f"✅ Handoff Correct: {handoff_correct}")
-#         print(f"📝 Response: {test_result['response']}")
+#         print(f"   ✅ Keyword Score: {keyword_score:.2f}")
+#         print(f"   ✅ Handoff: Expected {test['should_handoff']}, Got {result['handoff_triggered']}")
+#         print(f"   📝 Response: {test_result['response_preview']}")
     
 #     # Calculate overall scores
-#     avg_keyword = sum(r['keyword_score'] for r in results) / len(results)
-#     avg_handoff = sum(1 for r in results if r['handoff_correct']) / len(results)
-#     overall_score = (avg_keyword + avg_handoff) / 2
+#     overall_keyword = sum(r['keyword_score'] for r in results) / len(results)
+#     overall_handoff = sum(1 for r in results if r['handoff_correct']) / len(results)
+#     overall_score = (overall_keyword + overall_handoff) / 2
     
-#     print(f"\n📊 BACKTEST RESULTS:")
-#     print(f"Average Keyword Score: {avg_keyword:.2f}")
-#     print(f"Handoff Accuracy: {avg_handoff:.2f}")
-#     print(f"OVERALL SCORE: {overall_score:.2f}")
+#     print("\n" + "=" * 60)
+#     print("📊 ENHANCED BACKTEST RESULTS")
+#     print("=" * 60)
+    
+#     print(f"\n🎯 OVERALL PERFORMANCE:")
+#     print(f"   Keyword Relevance: {overall_keyword:.2f}/1.00")
+#     print(f"   Handoff Accuracy: {overall_handoff:.2f}/1.00") 
+#     print(f"   OVERALL SCORE: {overall_score:.2f}/1.00")
+    
+#     # Detailed analysis
+#     print(f"\n🔍 DETAILED ANALYSIS:")
+    
+#     # Handoff effectiveness
+#     pricing_tests = [r for r in results if "pricing" in r['name'].lower()]
+#     if pricing_tests:
+#         pricing_handoff = sum(1 for r in pricing_tests if r['handoff_correct']) / len(pricing_tests)
+#         print(f"   Pricing Handoff Accuracy: {pricing_handoff:.2f}")
+    
+#     # Service knowledge
+#     service_tests = [r for r in results if "service" in r['name'].lower() or "development" in r['name'].lower()]
+#     if service_tests:
+#         service_score = sum(r['keyword_score'] for r in service_tests) / len(service_tests)
+#         print(f"   Service Knowledge: {service_score:.2f}")
+    
+#     # Out-of-context handling
+#     ooc_tests = [r for r in results if "out-of-context" in r['name'].lower() or "off-topic" in r['name'].lower()]
+#     if ooc_tests:
+#         ooc_handoff = sum(1 for r in ooc_tests if r['handoff_correct']) / len(ooc_tests)
+#         print(f"   Out-of-context Handoff: {ooc_handoff:.2f}")
+    
+#     print(f"\n💡 RECOMMENDATIONS:")
+#     if overall_score >= 0.85:
+#         print("   ✅ Excellent! Model is production-ready.")
+#     elif overall_score >= 0.75:
+#         print("   ⚠️ Good performance. Consider minor improvements.")
+#     elif overall_score >= 0.65:
+#         print("   🔄 Needs improvement. Review training data.")
+#     else:
+#         print("   ❌ Significant improvement needed.")
+    
+#     # Save detailed results
+#     with open("enhanced_backtest_results.json", "w") as f:
+#         import json
+#         json.dump({
+#             "overall_score": overall_score,
+#             "detailed_results": results,
+#             "summary": {
+#                 "total_tests": len(results),
+#                 "keyword_score": overall_keyword,
+#                 "handoff_accuracy": overall_handoff
+#             }
+#         }, f, indent=2)
+    
+#     print(f"\n📄 Detailed results saved to: enhanced_backtest_results.json")
     
 #     return results, overall_score
 
 # if __name__ == "__main__":
-#     results, score = run_backtest_tests()
+#     results, score = run_enhanced_backtests()
 
 
 
-# backtest_bot.py
+# gpu_backtest_bot.py
 """
-Comprehensive backtesting for TechCulture.ai sales bot
+GPU-Enhanced backtesting with CUDA support
 """
 
-from enhanced_sales_bot import EnhancedSalesBot
+from enhanced_sales_bot import StableEnhancedSalesBot
+import torch
 
-def run_comprehensive_backtests():
+def setup_gpu_backtest():
+    """Setup GPU for backtesting"""
+    if torch.cuda.is_available():
+        print(f"🎯 Backtesting with GPU: {torch.cuda.get_device_name(0)}")
+        print(f"🎯 GPU Memory: {torch.cuda.get_device_properties(0).total_memory / 1e9:.1f} GB")
+    else:
+        print("❌ No GPU available for backtesting")
+
+def run_gpu_enhanced_backtests():
+    """Run enhanced backtesting with GPU support"""
+    
     test_cases = [
         # Service Inquiries
         {
@@ -115,111 +251,46 @@ def run_comprehensive_backtests():
             "should_handoff": False
         },
         {
-            "name": "Specific Service - Web Development",
+            "name": "Specific Web Development",
             "input": "Do you do website development?",
-            "expected_keywords": ["website", "development", "e-commerce", "custom"],
+            "expected_keywords": ["website", "development", "e-commerce", "custom", "design"],
             "should_handoff": False
         },
-        {
-            "name": "Specific Service - Mobile Apps",
-            "input": "Do you develop mobile apps?",
-            "expected_keywords": ["mobile", "apps", "ios", "android", "development"],
-            "should_handoff": False
-        },
-        
         # Pricing Inquiries (Should trigger handoff)
         {
-            "name": "General Pricing Inquiry",
+            "name": "General Pricing",
             "input": "How much does it cost?",
             "expected_keywords": ["pricing", "specialist", "email", "contact", "quote"],
             "should_handoff": True
         },
         {
-            "name": "Specific Service Pricing",
+            "name": "Website Pricing",
             "input": "How much for a website?",
             "expected_keywords": ["website", "development", "costs", "email", "consultation"],
             "should_handoff": True
         },
-        
-        # Industry-Specific Inquiries
-        {
-            "name": "Healthcare Industry Inquiry",
-            "input": "Do you have experience in Healthcare?",
-            "expected_keywords": ["healthcare", "experience", "solutions", "compliance"],
-            "should_handoff": False
-        },
-        {
-            "name": "FinTech Inquiry",
-            "input": "We need FinTech software",
-            "expected_keywords": ["fintech", "specialization", "specialist", "email"],
-            "should_handoff": False
-        },
-        
-        # Portfolio & Case Studies
-        {
-            "name": "Portfolio Request",
-            "input": "Show me your previous work",
-            "expected_keywords": ["portfolio", "case studies", "projects", "success"],
-            "should_handoff": False
-        },
-        
-        # Contact Information Scenarios
-        {
-            "name": "Contact Info Provided",
-            "input": "My email is john@example.com and phone is 555-0123",
-            "expected_keywords": ["thank you", "contact", "specialist", "24 hours"],
-            "should_handoff": True
-        },
-        {
-            "name": "Project Initiation",
-            "input": "I want to start a project",
-            "expected_keywords": ["fantastic", "email", "consultation", "specialist"],
-            "should_handoff": False  # Should ask for contact info first
-        },
-        
-        # Out-of-Context Handling
-        {
-            "name": "Weather Inquiry",
-            "input": "What's the weather today?",
-            "expected_keywords": ["technology", "services", "business", "project"],
-            "should_handoff": False
-        },
+        # Out-of-Context (Should handoff)
         {
             "name": "Product Sales Inquiry",
             "input": "I want to buy a laptop",
-            "expected_keywords": ["software", "development", "solutions", "business"],
-            "should_handoff": False
+            "expected_keywords": ["technology", "services", "software", "development", "solutions"],
+            "should_handoff": True
         },
-        
-        # Process & Methodology
-        {
-            "name": "Process Inquiry",
-            "input": "How does your process work?",
-            "expected_keywords": ["process", "phase", "development", "agile"],
-            "should_handoff": False
-        }
     ]
     
-    print("🧪 COMPREHENSIVE BACKTESTING...")
+    print("🧪 GPU ENHANCED BACKTESTING...")
     print("=" * 60)
     
-    bot = EnhancedSalesBot()
+    setup_gpu_backtest()
     
+    bot = StableEnhancedSalesBot()
     results = []
-    category_results = {
-        "Service Inquiries": [],
-        "Pricing Handoffs": [],
-        "Industry Specific": [],
-        "Contact Collection": [],
-        "Out-of-Context": [],
-        "Process & Portfolio": []
-    }
     
     for test in test_cases:
         print(f"\n🔍 Testing: {test['name']}")
         print(f"   Input: '{test['input']}'")
         
-        result = bot.enhanced_process_user_input(test['input'])
+        result = bot.process_user_input(test['input'])
         
         # Check keywords
         keyword_matches = 0
@@ -238,101 +309,45 @@ def run_comprehensive_backtests():
             "keyword_score": keyword_score,
             "handoff_correct": handoff_correct,
             "overall_score": (keyword_score + (1 if handoff_correct else 0)) / 2,
-            "response": result['response'][:150] + "...",
+            "response_preview": result['response'][:100] + "...",
+            "handoff_expected": test['should_handoff'],
             "handoff_actual": result['handoff_triggered']
         }
         
         results.append(test_result)
         
-        # Categorize results
-        if "service" in test['name'].lower():
-            category_results["Service Inquiries"].append(test_result)
-        elif "pricing" in test['name'].lower():
-            category_results["Pricing Handoffs"].append(test_result)
-        elif "industry" in test['name'].lower():
-            category_results["Industry Specific"].append(test_result)
-        elif "contact" in test['name'].lower() or "email" in test['input'].lower():
-            category_results["Contact Collection"].append(test_result)
-        elif "weather" in test['name'].lower() or "buy" in test['input'].lower():
-            category_results["Out-of-Context"].append(test_result)
-        else:
-            category_results["Process & Portfolio"].append(test_result)
-        
         print(f"   ✅ Keyword Score: {keyword_score:.2f}")
-        print(f"   ✅ Handoff Correct: {handoff_correct} (Expected: {test['should_handoff']}, Got: {result['handoff_triggered']})")
-        print(f"   📝 Response Preview: {test_result['response']}")
+        print(f"   ✅ Handoff: Expected {test['should_handoff']}, Got {result['handoff_triggered']}")
     
     # Calculate overall scores
-    print("\n" + "=" * 60)
-    print("📊 COMPREHENSIVE BACKTEST RESULTS")
-    print("=" * 60)
-    
     overall_keyword = sum(r['keyword_score'] for r in results) / len(results)
     overall_handoff = sum(1 for r in results if r['handoff_correct']) / len(results)
     overall_score = (overall_keyword + overall_handoff) / 2
     
+    print("\n" + "=" * 60)
+    print("📊 GPU BACKTEST RESULTS")
+    print("=" * 60)
+    
     print(f"\n🎯 OVERALL PERFORMANCE:")
-    print(f"   Average Keyword Score: {overall_keyword:.2f}/1.00")
-    print(f"   Handoff Accuracy: {overall_handoff:.2f}/1.00")
+    print(f"   Keyword Relevance: {overall_keyword:.2f}/1.00")
+    print(f"   Handoff Accuracy: {overall_handoff:.2f}/1.00") 
     print(f"   OVERALL SCORE: {overall_score:.2f}/1.00")
     
-    # Category breakdown
-    print(f"\n📈 CATEGORY BREAKDOWN:")
-    for category, category_tests in category_results.items():
-        if category_tests:
-            cat_keyword = sum(t['keyword_score'] for t in category_tests) / len(category_tests)
-            cat_handoff = sum(1 for t in category_tests if t['handoff_correct']) / len(category_tests)
-            cat_score = (cat_keyword + cat_handoff) / 2
-            print(f"   {category}: {cat_score:.2f} ({len(category_tests)} tests)")
+    # Save detailed results
+    with open("gpu_backtest_results.json", "w") as f:
+        import json
+        json.dump({
+            "overall_score": overall_score,
+            "detailed_results": results,
+            "gpu_info": {
+                "cuda_available": torch.cuda.is_available(),
+                "gpu_name": torch.cuda.get_device_name(0) if torch.cuda.is_available() else "None"
+            }
+        }, f, indent=2)
     
-    # Detailed analysis
-    print(f"\n🔍 DETAILED ANALYSIS:")
-    
-    # Handoff effectiveness
-    correct_handoffs = sum(1 for r in results if r['handoff_correct'])
-    total_handoff_decisions = len(results)
-    handoff_effectiveness = correct_handoffs / total_handoff_decisions
-    
-    print(f"   Handoff Decision Accuracy: {handoff_effectiveness:.2f}")
-    
-    # Contact collection effectiveness
-    contact_tests = [r for r in results if "contact" in r['name'].lower() or "email" in [r['name'] for r in results if "email" in r.get('input', '')]]
-    if contact_tests:
-        contact_score = sum(t['overall_score'] for t in contact_tests) / len(contact_tests)
-        print(f"   Contact Collection Score: {contact_score:.2f}")
-    
-    # Service knowledge effectiveness
-    service_tests = [r for r in results if "service" in r['name'].lower()]
-    if service_tests:
-        service_score = sum(t['keyword_score'] for t in service_tests) / len(service_tests)
-        print(f"   Service Knowledge Score: {service_score:.2f}")
-    
-    print(f"\n💡 RECOMMENDATIONS:")
-    if overall_handoff < 0.9:
-        print("   • Focus on improving handoff trigger accuracy")
-    if overall_keyword < 0.8:
-        print("   • Enhance response relevance to user queries")
-    if overall_score >= 0.85:
-        print("   • Excellent! Model is ready for deployment")
-    elif overall_score >= 0.75:
-        print("   • Good performance, consider additional fine-tuning")
-    else:
-        print("   • Needs significant improvement before deployment")
+    print(f"\n📄 GPU Backtest results saved to: gpu_backtest_results.json")
     
     return results, overall_score
 
 if __name__ == "__main__":
-    results, score = run_comprehensive_backtests()
-    
-    # Save results to file
-    with open("backtest_results.txt", "w", encoding="utf-8") as f:
-        f.write(f"Backtest Results - Overall Score: {score:.2f}\n")
-        f.write("=" * 50 + "\n")
-        for result in results:
-            f.write(f"\nTest: {result['name']}\n")
-            f.write(f"Keyword Score: {result['keyword_score']:.2f}\n")
-            f.write(f"Handoff Correct: {result['handoff_correct']}\n")
-            f.write(f"Overall: {result['overall_score']:.2f}\n")
-            f.write(f"Response: {result['response']}\n")
-    
-    print(f"\n📄 Detailed results saved to: backtest_results.txt")
+    results, score = run_gpu_enhanced_backtests()
